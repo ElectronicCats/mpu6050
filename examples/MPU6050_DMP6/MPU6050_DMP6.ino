@@ -230,7 +230,7 @@ void loop() {
       mpu.dmpGetAccel(&aa, FIFOBuffer);
       mpu.dmpGetGravity(&gravity, &q);
       mpu.dmpGetLinearAccel(&aaReal, &aa, &gravity);
-      mpu.dmpGetLinearAccelInWorld(&aaWorld, &aaReal, &q);
+      mpu.dmpConvertToWorldFrame(&aaWorld, &aaReal, &q);
       Serial.print("aworld\t");
       Serial.print(aaWorld.x);
       Serial.print("\t");
